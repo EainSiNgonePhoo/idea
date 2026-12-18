@@ -14,7 +14,7 @@ class IdeaController extends Controller
      */
     public function index()
     {
-        $ideas =  Auth::user()->ideas()->get();
+        $ideas =  Auth::user()->ideas()->where('status', 'pending')->get();
         
         return view('idea.index', [
             'ideas' => $ideas,
