@@ -20,7 +20,7 @@ class IdeaController extends Controller
         $user = Auth::user();
         $status = $request->status;
 
-        if (! in_array($status, IdeaStatus::values())){
+        if (! in_array($status, IdeaStatus::value())){
             $status = null;
         }
         $ideas = $user
@@ -55,7 +55,9 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
-        //
+        return view('idea.show', [
+            'idea' => $idea,
+        ]);
     }
 
     /**
@@ -79,6 +81,9 @@ class IdeaController extends Controller
      */
     public function destroy(Idea $idea)
     {
-        //
+        //authorize that this is allowed.
+
+        $idea->delete();
+        return to_route('idea.index');
     }
 }
